@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Palette Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Color Lab</p>
+          <h1>Generate, lock, and export palettes in seconds.</h1>
+          <p class="lede">
+            Spin up a fresh set of colors, lock the ones you love, regenerate the rest,
+            and copy or export the palette when you are ready to use it.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="regen-btn" class="btn primary">Regenerate unlocked</button>
+          <button id="copy-btn" class="btn ghost">Copy palette</button>
+          <button id="export-btn" class="btn ghost">Export palette</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="palette" class="palette"></section>
+
+        <section class="canvas-area">
+          <div class="canvas-header">
+            <div>
+              <p class="eyebrow">Sketchpad</p>
+              <h2>Draw with your palette</h2>
+              <p class="lede small">
+                Click any swatch to set the brush color, then draw. Clear the board or download your sketch as a PNG.
+              </p>
+            </div>
+            <div class="canvas-actions">
+              <div class="active-color">
+                <span class="pill">Brush</span>
+                <span id="active-color" class="hex">—</span>
+              </div>
+              <label class="brush-size">
+                <span>Brush size</span>
+                <input id="brush-size" type="range" min="2" max="28" value="8" />
+              </label>
+              <button id="clear-canvas" class="btn ghost">Clear canvas</button>
+              <button id="download-canvas" class="btn primary">Download PNG</button>
+            </div>
+          </div>
+
+          <div class="canvas-shell">
+            <canvas id="paint-area" width="1100" height="520" aria-label="Drawing canvas"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <footer id="status" class="status" role="status" aria-live="polite">
+        Ready to create something colorful.
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
